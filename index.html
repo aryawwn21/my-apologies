@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do you forgive me?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ece6;--card:#fdfdfb;--ink:#1d2a33;--hot:#1f5c4a;--line:#b9c4bb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c1f;--card:#1e292d;--ink:#e6ece8;--hot:#7fc8ab;--line:#3f5157;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141c1f;--card:#1e292d;--ink:#e6ece8;--hot:#7fc8ab;--line:#3f5157;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);font:1.15rem/1.6 Fraunces,Georgia,serif}
+main{width:100%;max-width:440px;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:32px 24px;text-align:center}
+h1{font-size:2.1rem;line-height:1.25;margin:0 0 24px}
+.big{font-size:3.5rem;line-height:1.2}
+.btn{display:block;width:100%;min-height:56px;margin-top:14px;padding:12px;border-radius:6px;border:2px solid var(--hot);font:700 1.2rem Fraunces,Georgia,serif;text-decoration:none;cursor:pointer;background:var(--hot);color:var(--card)}
+.ghost{background:transparent;color:var(--hot)}
+.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{text-align:left;white-space:pre-line}
+textarea{width:100%;min-height:120px;margin-top:8px;padding:12px;border-radius:6px;border:2px dashed var(--line);background:transparent;color:var(--ink);font:inherit}
+#goat{font-size:1.8rem;font-weight:600;line-height:1.35;color:var(--hot)}section{display:none}section.on{display:block}
+.box{text-align:left;margin:18px 0}input[type=range]{width:100%;accent-color:var(--hot)}label.opt{display:block;padding:4px 0}input[type=checkbox]{accent-color:var(--hot);margin-right:10px}#mood,#reply,#err{min-height:1.6em;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<section id="ask" class="on">
+  <p>A small matter awaiting your decision.</p>
+  <h1>Do you forgive me?</h1>
+  <div class="box"><label for="anger">Before you decide, where do things stand?</label>
+  <input type="range" id="anger" min="0" max="4" value="2">
+  <p id="mood" aria-live="polite">Upset, but open to reason.</p></div>
+  <a class="btn" id="yes" href="https://www.youtube.com/watch?v=mK-10y3Ujlw" target="_blank" rel="noopener">Yes</a>
+  <button class="btn ghost" id="blank" aria-label="Blank option"></button>
+  <p id="reply" aria-live="polite"></p>
+</section>
+
+<section id="yay">
+  <h1>Forgiven. A fine decision.</h1>
+  <p>Your song is opening. Tap play if it doesn’t start.</p>
+  <a class="btn" href="https://www.youtube.com/watch?v=mK-10y3Ujlw" target="_blank" rel="noopener">Play Ashke</a>
+</section>
+
+<section id="letter">
+  <p class="note">maaf karde yaar kahan le kar jaana hain gussa 
+Itna nahin bigda kuch jisse theek na kar paae bhu bhai aur chawla
+
+Try karte Hain from the start
+
+Hi,
+Aryan this side from Ece 3</p>
+  <div class="box">Name your terms. All of them are acceptable.
+    <label class="opt"><input type="checkbox" value="Food, your choice">Food, your choice</label>
+    <label class="opt"><input type="checkbox" value="Coffee">Coffee</label>
+    <label class="opt"><input type="checkbox" value="I win the next 3 arguments">You win the next 3 arguments</label>
+    <label class="opt"><input type="checkbox" value="Aryan stays quiet for 10 minutes">Aryan stays quiet for 10 minutes (a first in recorded history)</label>
+  </div>
+  <label for="ans">Your answer</label>
+  <textarea id="ans" placeholder="Write anything here…"></textarea>
+  <p id="err" role="alert"></p>
+  <a class="btn" id="send" href="https://www.youtube.com/watch?v=cl0a3i2wFcc" target="_blank" rel="noopener">Done</a>
+</section>
+
+<section id="done">
+  <h1>Received, with thanks.</h1>
+  <p id="goat" hidden>TU MERI GOAT RAHEGI HUMESHA</p>
+  <p>Send Aryan your answer, so it actually reaches him.</p>
+  <a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+  <a class="btn ghost" href="https://www.youtube.com/watch?v=cl0a3i2wFcc" target="_blank" rel="noopener">Play GOAT</a>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+let played=false;
+const reveal=()=>{if(played&&!document.hidden)$('goat').hidden=false};
+document.addEventListener('visibilitychange',reveal);
+addEventListener('focus',reveal);
+const moods=['All is well. You are only here for the song.','Mildly annoyed. Chai could settle this.','Upset, but open to reason.','Properly angry. Aryan is choosing his words.','Beyond words. Aryan is updating his address.'];
+$('anger').oninput=e=>$('mood').textContent=moods[e.target.value];
+const nope=['This option is blank, much like Aryan’s defence.','Still blank. Your patience is noted. Once more.'];
+let taps=0;
+$('yes').onclick=()=>setTimeout(()=>show('yay'),50);
+$('blank').onclick=()=>{if(taps<nope.length){$('reply').textContent=nope[taps++];$('yes').textContent=taps===1?'Yes, on reflection':'Yes, and let us move on'}else show('letter')};
+$('send').onclick=e=>{
+  const t=$('ans').value.trim();
+  if(!t){e.preventDefault();$('err').textContent='Write something first, even one word.';return}
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(t+'\n\nAnger level: '+moods[$('anger').value]+'\nCompensation: '+([...document.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value).join(', ')||'none'));
+  setTimeout(()=>{show('done');played=true;setTimeout(()=>{$('goat').hidden=false},8000)},50);
+};
+</script>
+</body>
+</html>
